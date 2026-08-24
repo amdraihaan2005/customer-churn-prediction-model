@@ -190,11 +190,13 @@ Categorical - Geography, Gender
                                     Q: Is it rich old people or poor old people churning?
                                         A: If it is rich old people churning, then the bank has to focus heavily on wealth management strategies. if its poor old people churning then the bank's services are not appealing to them.
                             
-                            > PAIR 2: Age + NumOfProducts:
-                                    Q: Are older people churning primarily because multiple products are overwhelming/they cant handle many products?
-                                        A: If older customers with 3-4 products are churning, then we need to simplify product bundles for that age group. If all age groups churn, then the overall product bundling is inefficient and has to be repurposed accordingly.
+                            > PAIR: Age + NumOfProducts: (-0.03 correlation. doesnt make sense coz we know numofproducts already has an issue and that fixing it will universally improve performance across all age groups.)
+                    
+                    5. INVESTIGATE PRODUCT FATIGUE:
+                        > How are NoOfProducts spread across customer balances and which one of them churned?
+                                  
 
-            > INVESTIGATION COMPILATION (11 PAIRINGS ACROSS 4 CLUSTERS):
+            > INVESTIGATION COMPILATION (12 PAIRINGS ACROSS 5 CLUSTERS):
                     1. Investigated germany churn:
                         1. Geography + Age
                         2. Geography + Gender
@@ -219,13 +221,13 @@ Categorical - Geography, Gender
                     
                     4. Investigate old age churn:
                         11. Age + Balance
-                        12. Age + NumOfProducts
                                         skipped: > age + gender (already done in 2)
                                                  > age + isactivemember (already done in 3)
                                                  > age + geography (already done in 1)
+                                                 > age + numofproducts (we have to improve product catalog regardless of specific age group)
                     
                     5. Product fatigue churn:
-                        13. NumOfProducts + Balance
+                        12. NumOfProducts + Balance
                                         skipped: > numofproducts + gender (already done in 2)
                                                  > numofproducts + isactivemember (already done in 3)
                                                  > numofproducts + age (already done in 4)
@@ -264,24 +266,74 @@ Categorical - Geography, Gender
                                         
                     
                     2. Investigated female churn:
-                        6. Gender + Age: churn rate and median age is identical for men and women so age is not a factor for churn for females. all age category females are churning. 
+                        6. Gender + Age: churn rate and median age is identical for men and women so age is not a factor for churn for females. all age category females are churning. age is not a factor for female churn.
 
                         7. Gender + IsActiveMember: 
                                 > both female inactive (~40%) and active (~17%) members churn significantly higher compared to males.
 
-                        > FINAL VERDICT: bank has a core isue retaining female customers throughout all age groups. the product/services fail to appeal to the female demographic.   
+                        > FINAL VERDICT: bank has a core issue retaining female customers throughout all age groups. the product/services fail to appeal to the female demographic.   
                     
                     3. Investigated inactive member churn:
-                        8. IsActiveMember + Age: 
+                        8. IsActiveMember + Age: churn rate identical for both young and old customer base. age has no relation to inactive member churn.
+
                         9. IsActiveMember + Balance: 
+                                    > inactive exited member balance: ~110k ||| inactive stayed member balance: ~90k
+                                    > active exited member balance:   ~110k ||| active stayed member balance: ~90k
+                                > regardless of active/inactive status, customers who churn have higher balance than those who stay. 
+                                > this implies that the bank fails to retain high value customers (both active and inactive) which is a CRITICAL issue to examine.
+
                         10. IsActiveMember + NumOfProducts: 
+                                    > inactive 1 product churn rate: ~40% ||| active 1 product churn rate: ~20% 
+                                    > inactive 2 product churn rate: ~10% ||| active 2 product churn rate: ~5% 
+                                    > inactive 3 product churn rate: ~90% ||| active 3 product churn rate: ~80% 
+                                    > inactive 4 product churn rate: 100% ||| active 4 product churn rate: 100%
+
+                        > FINAL VERDICT: 3-4 product customers always churn which means product bundles are the biggest issuea and service needs to be improved significantly. minor issue is 1-product customers service also can be improved to retain them so they become loyal and proceed towards high value products.
                     
                     4. Investigate old age churn:
-                        11. Age + Balance
-                        12. Age + NumOfProducts
+                        11. Age + Balance:
+                                    > young age  (<40y): minority churn.
+                                    > old-age (40y+): extremely high churn (40y-70y). 
+                                    > bank is hemmorhaging high net-worth middle-age customers with net worth over $100k.
+                        
+                        > FINAL VERDICT: young age customers don't churn, its the middle-aged customers who churn the most and they are also the richest customers which is a massive business loss for the bank.
                     
                     5. Product fatigue churn:
-                        13. NumOfProducts + Balance
+                        12. NumOfProducts + Balance:
+                                    > $0 balance customers make up for most of the 2-product categories. that means, upselling 1-prod customers who maybe have a checking account to opening another savings/investment account almost always works and they upgrade.
+                                    > $50k-$200k 1 product customers churn highly. moving them to 2 products doesn't change anything as the churn rate is still high. overselling to rich customers pushes them out rather than help the bank retain and add business value.
+                        
+                        > FINAL VERDICT: For $0 Balance customers, Upselling products is highly recommended and creates massive loyalty. For High Balance customers, Upselling standard products actively triggers churn. Do not upsell standard retail bundles to wealthy clients; route them to premium Wealth Management instead.
+            
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+
+            > FINAL MULTI-FEATURE ANALYSIS FINDINGS:
+                1. Germany Churn Investigation: 
+                        > German branch has a massive operational failure on all fronts. they are hemorrhaging high-net worth customers which is a heavy business loss for the bank.
+                    ACTION: focus on complete restructuring and refocusing of customer services, especially to females as their churn rate is double male churn rate.
+                
+                2. Female Churn Investigation:
+                        > bank has a core isue retaining female customers throughout all age groups. the product/services fail to appeal to the female demographic.
+                    ACTION: focus on improving customer service and streamline product catalogue specifically for female customers.
+                
+                3. Inactive Member Churn Investigation:
+                        > The bank fails to retain high value customers (both active and inactive) which is a CRITICAL issue to examine.
+                    ACTION: 3-4 product customers always churn which means product bundles are the biggest issuea and service needs to be improved significantly. minor issue is 1-product customers service also can be improved to retain them so they become loyal and proceed towards high value products.
+                
+                4. Old Age Churn Investigation:
+                        > The bank is losing middle-aged customers (40y-70y) and these customers are the richest customer base.
+                    ACTION: Focus on retaining middle-aged customers by improving customer service and product offerings, especially for high-net worth clients mainly on wealth-management services or more specific offerings based on market research.
+                
+                5. Product Fatigue Churn Investigation:
+                        > The bank's high-end product bundles (3-4 products) are failing wealthy customers. Adding more products to existing rich clients (upselling) is actively increasing their churn rate.
+                    ACTION: For wealthy clients with 3-4 products, STOP upselling standard retail bundles. Instead, transition them to premium Wealth Management services. This preserves their loyalty and increases the bank's revenue per client.
+
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+                    
+
+
 
                     
                     
