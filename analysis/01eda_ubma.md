@@ -65,7 +65,9 @@ Categorical - Geography, Gender
 
         > OUTCOME: The bank's highest cash balance customers are in Germany, which is also the demographic most likely to churn. This is a severe business risk.
     
-    > Multi-Feature Interaction Analysis: check combinations of features to find compound risk profiles
+-------------------------------------------------------------------------------------------------------------
+
+Multi-Feature Interaction Analysis: check combinations of features to find compound risk profiles
         
         INSIGHTS SO FAR:
             1. Age -
@@ -121,8 +123,10 @@ Categorical - Geography, Gender
                         
                         >>> MAJOR BUSINESS RISK SO FAR: Germany has highest balance customers but they churn the highest. (double the rest).
 
+
+-----------------------------------------------------------------------------------------
             
-            > FEATURE PAIRING FOR INVESTIGATION:
+> FEATURE PAIRING FOR INVESTIGATION:
 
                     Features (6): Age, Balance, Geography, Gender, IsActiveMember, NoOfProducts
                     
@@ -266,7 +270,7 @@ Categorical - Geography, Gender
                                         
                     
                     2. Investigated female churn:
-                        6. Gender + Age: churn rate and median age is identical for men and women so age is not a factor for churn for females. all age category females are churning. age is not a factor for female churn.
+                        6. Gender + Age: churn rate and median age is identical for men and women so age is not a factor for churn for females. all age category females are churning. age is not a factor for female churn but can be identified is that median age of churn for females is ~45y. 
 
                         7. Gender + IsActiveMember: 
                                 > both female inactive (~40%) and active (~17%) members churn significantly higher compared to males.
