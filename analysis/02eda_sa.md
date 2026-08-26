@@ -276,13 +276,64 @@ FINDINGS:
         > 0 balance accounts: 23.3%
 
         > There are NO customers who have 4 products and stayed. all of them are wealthy and churned.
-        > 0% retentuon. every wealthy customer just left.
+        > 0% retention. every wealthy customer just left.
 
 ---------------------------------------------------------------------------------------------
 
+FURTHER ANALYSIS INTO 1 PRODUCT AND 2 PRODUCT CUSTOMERS:
 
+1. 0 BALANCE ANALYSIS:
+    > 1 product + 0-Bal: 37.3% churn (High risk: empty, uncommitted, abandoned accounts)
+    > 2 product + 0-bal: 3.3% churn (Safe: empty but stable)
     
+    > upgrading a 1-prod customer to 2-product reduces churn risk by 91%
 
+2. GERMANY AND 0 BALANCE:
+    > Germany has zero 0-bal customers.
+    > 1 product + non-0 bal: 42.8% churn (Hemorrhaging wealthy single-account Germans)
+    > 2 product + non-0 bal: 12.1% churn (Only 1 in 8 wealthy Germans churn)
 
+    > its main churn is driven by 1-product customers. 
+    > #1 PRIORITY is upselling germans to 2-products especially fix the product catalogue+ service to ensure female satisfaction.
+
+3. INACTIVITY AND BALANCE:
+    > Inactive + 1-Prod + 0-Bal: 47.1% churn (Worst Cohort)
+    > Active + 2-prod + 0-Bal: 2.2 churn (Best Cohort)
+    > Active + 2-prod + Funded: 9.9% churn (Safest Funded Tier)
+
+> STRATEGIC RECOMMENDATIONS:
+    > 1. Never leave a customer on 1 product. Cross-sell a 2nd product immediately across all regions.
+    > 2. Germany must focus its entire marketing budget on moving 1-product customers to 2 products especially fix female-dissatisfaction.
+    > 3. Cap retail cross-selling at 2 products (3+ triggers product fatigue and 80%+ churn).
+
+--------------------------------------------------------------------------------------------
+
+3-WAY TABLES ANALYSIS:
+
+1. Geography x Gender x IsActiveMember:
+    > Worst Cohort: German + Female + Inactive = 44.6% Churn 
+    > Safest Cohort: Spanish + Male + Active = 8.5% Churn
+
+    > Germany branch is broken at a foundational level, but inactive females are the bleeding age since all of them are wealthy.
+
+2. Geography × Gender × Balance_Group:
+    > Highest Financial Exposure: German Females in $100k-$150k bracket (43.8% Churn)
+    > Second Highest Financial Exposure: Spanish Females with >$150k (36.5% Churn)
+    
+    > Almost everywhere and every wealth bracket, females churn significantly higher than males. 
+
+3. Geography x IsActiveMember x NumOfProducts:
+    > Does making a wealthy customer "Active" actually save them from churning?
+        > YES.
+
+        > Germany ($100k-$150k): Inactive Churn is 48.8% whereas Active Churn is 29%
+        > France (>$150k): Inactive Churn is 32.3% whereas Active Churn is 15.3%
+    
+    > Engagement Campaigns WORK. Transitioning them to active status slashes their churn rate by almost half.
+
+> STRATEGIC RECOMMENDATIONS:
+    > 1. Launch a highly targeted retention campaign aimed specifically at German Females with $100k-$150k balances. They are the single largest source of capital flight.
+    > 2. Re-evaluate the Wealth Management product offerings to ensure they appeal to female demographics, as high-net-worth women are leaving at much higher rates than high-net-worth men.
+    > 3. Aggressively push engagement campaigns (app logins, transaction bonuses) to wealthy inactive customers, as the data proves that activity cuts their flight risk in half.
 
 
